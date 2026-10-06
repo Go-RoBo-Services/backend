@@ -1,0 +1,39 @@
+{
+  "name": "gorobo-backend",
+  "version": "1.0.0",
+  "description": "Production REST API backend for GoRoBo robotics & electronics store (Go-RoBo-Services)",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc && node -e \"const fs = require('fs'); fs.mkdirSync('dist/db', { recursive: true }); fs.copyFileSync('src/db/catalog-seed.json', 'dist/db/catalog-seed.json');\"",
+    "start": "node dist/index.js",
+    "seed": "tsx src/scripts/seed.ts",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "gorobo",
+    "robotics",
+    "hono",
+    "typescript",
+    "postgresql",
+    "sqlite",
+    "api"
+  ],
+  "author": "Go RoBo Services",
+  "license": "MIT",
+  "dependencies": {
+    "@hono/node-server": "^1.13.8",
+    "@hono/swagger-ui": "^0.5.1",
+    "dotenv": "^16.4.7",
+    "hono": "^4.7.4",
+    "pg": "^8.13.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@types/pg": "^8.11.11",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.7"
+  }
+}

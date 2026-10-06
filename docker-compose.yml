@@ -1,0 +1,34 @@
+services:
+  api:
+    build: .
+    ports:
+      - "3301:3301"
+    environment:
+      - PORT=3301
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://gorobo_user:gorobo_secret_pass@db:5432/gorobo_db
+      - ADMIN_API_KEY=gorobo-admin-secret-2026
+      - CORS_ORIGINS=https://go-robo.vercel.app,http://localhost:3000
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: gorobo_user
+      POSTGRES_PASSWORD: gorobo_secret_pass
+      POSTGRES_DB: gorobo_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gorobo_user -d gorobo_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
