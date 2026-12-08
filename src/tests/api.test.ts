@@ -1,13 +1,16 @@
-import { beforeAll, describe, expect, it } from "vitest"
-import { createApp } from "../app.js"
+import { randomUUID } from "node:crypto"
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest"
+import type { createApp } from "../app.js"
 import { SqliteAdapter } from "../db/sqlite.js"
-import { appConfig } from "../config.js"
 
 let app: ReturnType<typeof createApp>
 let sqlite: SqliteAdapter
 
 describe("Go RoBo API Integration Tests", () => {
+  const testAdminApiKey = randomUUID()
+
   beforeAll(async () => {
+    vi.stubEnv("ADMIN_API_KEY", testAdminApiKey)
     // In-memory SQLite for superfast isolated tests
     sqlite = new SqliteAdapter(":memory:")
     await sqlite.init()
@@ -28,7 +31,12 @@ describe("Go RoBo API Integration Tests", () => {
     const { setDatabaseInstance } = await import("../db/index.js")
     setDatabaseInstance(sqlite)
 
+    const { createApp } = await import("../app.js")
     app = createApp()
+  })
+
+  afterAll(() => {
+    vi.unstubAllEnvs()
   })
 
   it("GET /health returns healthy status", async () => {
@@ -88,7 +96,7 @@ describe("Go RoBo API Integration Tests", () => {
   it("Accepts admin routes with valid API key", async () => {
     const res = await app.request("/api/admin/gorobo/items", {
       headers: {
-        Authorization: `Bearer ${appConfig.adminApiKey}`,
+        Authorization: `Bearer ${testAdminApiKey}`,
       },
     })
     expect(res.status).toBe(200)
@@ -99,7 +107,7 @@ describe("Go RoBo API Integration Tests", () => {
 
   it("Completes full order workflow: Create -> Edit Quote -> Confirm -> Complete -> Settle", async () => {
     const adminHeaders = {
-      Authorization: `Bearer ${appConfig.adminApiKey}`,
+      Authorization: `Bearer ${testAdminApiKey}`,
       "Content-Type": "application/json",
     }
 

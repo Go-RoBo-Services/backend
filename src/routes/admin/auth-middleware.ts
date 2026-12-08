@@ -16,7 +16,7 @@ export const adminAuthMiddleware: MiddlewareHandler = async (c, next) => {
     providedToken = queryKey.trim()
   }
 
-  if (!providedToken || providedToken !== appConfig.adminApiKey) {
+  if (!appConfig.adminApiKey || !providedToken || providedToken !== appConfig.adminApiKey) {
     return c.json(
       {
         success: false,
