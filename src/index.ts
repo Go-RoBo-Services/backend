@@ -44,7 +44,9 @@ async function main() {
       console.log(`📖 Swagger API Docs: http://localhost:${info.port}/docs`)
       console.log(`❤️  Health Check:     http://localhost:${info.port}/health`)
       console.log(`🛒 Storefront Catalog: http://localhost:${info.port}/api/gorobo/items`)
-      console.log(`🔒 Admin Auth Header: Authorization: Bearer ${appConfig.adminApiKey}`)
+      if (!appConfig.adminApiKey) {
+        console.warn("[Admin] Access disabled: configure a private ADMIN_API_KEY to enable it")
+      }
       console.log("=========================================")
     }
   )

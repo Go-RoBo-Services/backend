@@ -7,7 +7,7 @@ services:
       - PORT=3301
       - NODE_ENV=production
       - DATABASE_URL=postgresql://gorobo_user:gorobo_secret_pass@db:5432/gorobo_db
-      - ADMIN_API_KEY=gorobo-admin-secret-2026
+      - ADMIN_API_KEY=${ADMIN_API_KEY:-}
       - CORS_ORIGINS=https://go-robo.vercel.app,http://localhost:3000
     depends_on:
       db:

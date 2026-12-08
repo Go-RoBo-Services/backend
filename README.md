@@ -99,7 +99,13 @@ curl -X POST http://localhost:3301/api/gorobo/orders \
 
 ### 2. Admin & Ops Endpoints
 
-> **Authentication:** Admin routes require header `Authorization: Bearer <ADMIN_API_KEY>` or `X-Admin-Key: <ADMIN_API_KEY>`. Default dev key: `gorobo-admin-secret-2026`.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:3b70a04c382eec409ea6af71299e2e14dfef4075f13c03d8bd1b3003737dd3af -->
+
+> **Authentication:** To enable admin access, set a private, randomly generated `ADMIN_API_KEY` in the deployment environment or local `.env`. Admin requests return `401` if the key is missing, blank, or set to the retired default. Public endpoints remain available. Send the key in the `Authorization: Bearer <ADMIN_API_KEY>` or `X-Admin-Key: <ADMIN_API_KEY>` header; URLs may be logged.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 #### Inventory Management (`/api/admin/gorobo/items`)
 
